@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}Chat with Chinonso AI{% endblock %}
+
+{% block extra_css %}
+<style>
+body { overflow: hidden; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+
+    <!-- SIDEBAR -->
+    <div class="chat-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center gap-2">
+                <div class="avatar bg-info rounded-circle d-flex align-items-center justify-content-center" style="width:36px;height:36px;">
+                    <i class="fas fa-robot text-white"></i>
+                </div>
+                <div>
+                    <div class="fw-semibold text-white">Chinonso AI</div>
+                    <div class="small"><span class="online-dot"></span><span class="text-success ms-1">Online</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-body">
+            <button class="new-chat-btn w-100" id="newChatBtn">
+                <i class="fas fa-plus me-2"></i>New Conversation
+            </button>
+            <div class="sidebar-label mt-4 mb-2">Suggested Topics</div>
+            <div class="suggestion-chips">
+                <button class="chip" onclick="sendSuggestion('What can you help me with?')">What can you do?</button>
+                <button class="chip" onclick="sendSuggestion('Explain artificial intelligence in simple terms')">Explain AI</button>
+                <button class="chip" onclick="sendSuggestion('Help me write a professional email')">Write an email</button>
+                <button class="chip" onclick="sendSuggestion('Give me 5 tips for productivity')">Productivity tips</button>
+                <button class="chip" onclick="sendSuggestion('What is cloud computing?')">Cloud computing</button>
+                <button class="chip" onclick="sendSuggestion('Help me debug my Python code')">Python help</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CHAT AREA -->
+    <div class="chat-main">
+
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <button class="sidebar-toggle d-lg-none" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="d-flex align-items-center gap-2">
+                <div class="avatar bg-info rounded-circle d-flex align-items-center justify-content-center" style="width:38px;height:38px;">
+                    <i class="fas fa-robot text-white"></i>
+                </div>
+                <div>
+                    <div class="fw-semibold text-white">Chinonso</div>
+                    <div class="small text-success"><span class="online-dot"></span> Always available</div>
+                </div>
+            </div>
+            <div class="ms-auto d-flex gap-2">
+                <button class="icon-btn" id="clearBtn" title="Clear chat">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages-container" id="messagesContainer">
+            <!-- Welcome message -->
+            <div class="message bot-msg" id="welcomeMsg">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <p class="mb-2">👋 Hi there! I'm <strong>Chinonso</strong>, your AI assistant powered by Claude.</p>
+                        <p class="mb-2">I can help you with:</p>
+                        <ul class="mb-2">
+                            <li>Answering any question</li>
+                            <li>Writing and editing</li>
+                            <li>Explaining complex topics</li>
+                            <li>Brainstorming ideas</li>
+                            <li>Code help and debugging</li>
+                        </ul>
+                        <p class="mb-0">What would you like to know? 💬</p>
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <div class="input-container">
+                <textarea
+                    id="messageInput"
+                    placeholder="Message Chinonso..."
+                    rows="1"
+                    maxlength="4000"
+                ></textarea>
+                <button class="send-btn" id="sendBtn" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-footer">
+                <small class="text-muted">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</small>
+                <small class="text-muted char-count" id="charCount">0 / 4000</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

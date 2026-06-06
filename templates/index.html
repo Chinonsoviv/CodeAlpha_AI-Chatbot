@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block title %}Chinonso AI — Your Intelligent Assistant{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero-section">
+    <div class="container py-5">
+        <div class="row align-items-center min-vh-80">
+            <div class="col-lg-6 py-5">
+                <span class="badge bg-info bg-opacity-20 text-info px-3 py-2 rounded-pill mb-4">
+                    <i class="fas fa-sparkles me-1"></i> AI-Powered Assistant
+                </span>
+                <h1 class="display-4 fw-bold text-white mb-4 lh-sm">
+                    Meet <span class="text-gradient">Chinonso</span> —<br>
+                    Your Intelligent<br>Assistant
+                </h1>
+                <p class="lead text-muted mb-5">
+                    Get instant, accurate answers to any question. Chinonso is powered by Claude AI
+                    and ready to help you 24/7 with anything you need.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ url_for('chat_page') }}" class="btn btn-info btn-lg px-5 rounded-pill fw-semibold">
+                        <i class="fas fa-comment-dots me-2"></i>Start Chatting Free
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-5 rounded-pill">
+                        Learn More
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="row mt-5 g-4">
+                    <div class="col-4 text-center">
+                        <h3 class="text-white fw-bold mb-0">24/7</h3>
+                        <small class="text-muted">Always Online</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <h3 class="text-white fw-bold mb-0">&lt;1s</h3>
+                        <small class="text-muted">Response Time</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <h3 class="text-white fw-bold mb-0">∞</h3>
+                        <small class="text-muted">Topics Covered</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Preview -->
+            <div class="col-lg-6 py-5">
+                <div class="chat-preview-card">
+                    <div class="chat-preview-header">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="avatar-sm bg-info rounded-circle d-flex align-items-center justify-content-center">
+                                <i class="fas fa-robot text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-semibold text-white">Chinonso</div>
+                                <div class="online-dot-text"><span class="online-dot"></span> Online</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-preview-body">
+                        <div class="preview-message bot-message">
+                            <i class="fas fa-robot me-2 text-info"></i>
+                            Hello! I'm Chinonso, your AI assistant. How can I help you today? 👋
+                        </div>
+                        <div class="preview-message user-message">
+                            Can you explain what machine learning is?
+                        </div>
+                        <div class="preview-message bot-message">
+                            <i class="fas fa-robot me-2 text-info"></i>
+                            Machine learning is a type of AI that teaches computers to learn from data — similar to how humans learn from experience. Instead of being explicitly programmed, the system improves automatically! 🤖
+                        </div>
+                        <div class="preview-typing">
+                            <i class="fas fa-robot me-2 text-info"></i>
+                            <span class="typing-dots"><span></span><span></span><span></span></span>
+                        </div>
+                    </div>
+                    <div class="chat-preview-footer">
+                        <div class="preview-input">
+                            <span class="text-muted">Ask me anything...</span>
+                            <i class="fas fa-paper-plane text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-5 features-section" id="features">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-white">Everything You Need</h2>
+            <p class="text-muted">Chinonso is built for real-world use across any industry</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-info">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h5 class="fw-bold text-white mt-3">Instant Responses</h5>
+                    <p class="text-muted">Get answers in under a second. No waiting, no delays — Chinonso responds immediately to every message.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-success">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h5 class="fw-bold text-white mt-3">Generative AI</h5>
+                    <p class="text-muted">Powered by Claude — one of the most capable AI models available. Handles complex questions with ease.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-purple">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5 class="fw-bold text-white mt-3">Safe & Reliable</h5>
+                    <p class="text-muted">Built with safety guidelines for commercial use. Always helpful, never harmful.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-warning">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h5 class="fw-bold text-white mt-3">Any Topic</h5>
+                    <p class="text-muted">From science to cooking, coding to creative writing — Chinonso handles it all with expertise.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-danger">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h5 class="fw-bold text-white mt-3">Conversation Memory</h5>
+                    <p class="text-muted">Chinonso remembers the full context of your conversation so responses are always relevant.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-info">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h5 class="fw-bold text-white mt-3">Easy Integration</h5>
+                    <p class="text-muted">Embed Chinonso into any website with minimal setup. Works seamlessly with any tech stack.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section py-5">
+    <div class="container text-center py-4">
+        <h2 class="fw-bold text-white mb-3">Ready to Try Chinonso?</h2>
+        <p class="text-muted mb-4">Start a conversation right now — no signup required</p>
+        <a href="{{ url_for('chat_page') }}" class="btn btn-info btn-lg px-5 rounded-pill fw-semibold">
+            <i class="fas fa-comment-dots me-2"></i>Open Chat
+        </a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaCore — Next Generation Software Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --dark: #0f0f1a;
+            --dark2: #13131f;
+            --dark3: #1a1a2e;
+            --border: #2a2a50;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: rgba(15,15,26,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text) !important;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand span { color: var(--primary); }
+        .nav-link {
+            color: var(--muted) !important;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            padding: 6px 14px !important;
+        }
+        .nav-link:hover { color: var(--text) !important; }
+        .btn-nav {
+            background: var(--primary);
+            color: white !important;
+            border-radius: 8px;
+            padding: 8px 20px !important;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-nav:hover { background: var(--primary-dark) !important; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: calc(100vh - 65px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+            top: -200px; right: -200px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+            bottom: -100px; left: -100px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.3);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.3);
+        }
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline-custom:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .stat-item p { color: var(--muted); font-size: 0.85rem; }
+
+        /* Hero visual */
+        .hero-visual {
+            background: var(--dark3);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+        }
+        .code-window {
+            background: #0d0d1a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .code-header {
+            background: #1a1a2e;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background: #ff5f57; }
+        .dot-yellow { background: #febc2e; }
+        .dot-green { background: #28c840; }
+        .code-body {
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: #abb2bf;
+        }
+        .c-purple { color: #c678dd; }
+        .c-blue { color: #61afef; }
+        .c-green { color: #98c379; }
+        .c-yellow { color: #e5c07b; }
+        .c-red { color: #e06c75; }
+        .c-gray { color: #5c6370; }
+
+        /* ── LOGOS ── */
+        .logos-section {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--dark2);
+        }
+        .logos-section p {
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .logo-item {
+            color: var(--muted);
+            font-size: 1rem;
+            font-weight: 700;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        /* ── FEATURES ── */
+        .features-section { padding: 100px 0; }
+        .section-label {
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--dark3);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            height: 100%;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-icon {
+            width: 52px; height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        .feature-card h5 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .feature-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+        /* ── PRODUCTS ── */
+        .products-section {
+            padding: 100px 0;
+            background: var(--dark2);
+        }
+        .product-card {
+            background: var(--dark3);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.3s;
+        }
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+        .product-header {
+            padding: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .product-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        .product-card h4 { font-weight: 700; margin-bottom: 8px; }
+        .product-card .desc { color: var(--muted); font-size: 0.9rem; }
+        .product-body { padding: 28px; }
+        .product-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .product-feature i { color: var(--secondary); width: 16px; }
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .price-tag span { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials-section { padding: 100px 0; }
+        .testimonial-card {
+            background: var(--dark3);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            height: 100%;
+        }
+        .stars { color: #fbbf24; margin-bottom: 16px; }
+        .testimonial-text {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .avatar-circle {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--dark2);
+        }
+        .cta-card {
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(6,182,212,0.1));
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 24px;
+            padding: 64px;
+            text-align: center;
+        }
+        .cta-card h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .cta-card p { color: var(--muted); font-size: 1rem; margin-bottom: 36px; }
+
+        /* ── FOOTER ── */
+        .footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+        .footer-brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .footer-brand span { color: var(--primary); }
+        .footer p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+        .footer h6 {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: var(--muted);
+        }
+        .footer-link {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        .footer-link:hover { color: var(--text); }
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-bottom p { color: var(--muted); font-size: 0.82rem; margin: 0; }
+
+        /* ── CHINONSO FLOATING CHATBOT ── */
+        #chinonso-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #chinonso-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 32px rgba(99,102,241,0.5);
+        }
+        #chinonso-btn .notif-dot {
+            position: absolute;
+            top: 2px; right: 2px;
+            width: 12px; height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            border: 2px solid var(--dark);
+        }
+        #chinonso-container {
+            position: fixed;
+            bottom: 100px;
+            right: 28px;
+            width: 370px;
+            height: 520px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+            z-index: 9998;
+            display: none;
+            border: 1px solid var(--border);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #chinonso-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .chinonso-tooltip {
+            position: fixed;
+            bottom: 96px;
+            right: 28px;
+            background: var(--dark3);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: var(--text);
+            white-space: nowrap;
+            z-index: 9997;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease 2s both;
+        }
+        .chinonso-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -6px; right: 20px;
+            width: 10px; height: 10px;
+            background: var(--dark3);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            transform: rotate(45deg);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+            .hero-stats { gap: 20px; flex-wrap: wrap; }
+            #chinonso-container { width: calc(100vw - 32px); right: 16px; }
+            .cta-card { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">Nexa<span>Core</span></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex gap-2 align-items-center">
+                <a href="#" class="nav-link">Sign in</a>
+                <a href="#" class="nav-link btn-nav">Get Started</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles"></i>
+                    Now with AI-powered features
+                </div>
+                <h1>
+                    Build Software<br>
+                    <span class="gradient-text">Faster Than Ever</span>
+                </h1>
+                <p>NexaCore gives your team the tools, infrastructure, and AI capabilities to ship world-class software — from idea to production in record time.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#" class="btn-primary-custom">
+                        <i class="fas fa-rocket"></i> Start Free Trial
+                    </a>
+                    <a href="#" class="btn-outline-custom">
+                        <i class="fas fa-play-circle"></i> Watch Demo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>50K+</h3>
+                        <p>Developers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>99.9%</h3>
+                        <p>Uptime SLA</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>3x</h3>
+                        <p>Faster Deploys</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                            <span style="color:#5c6370; font-size:0.8rem; margin-left:8px;">deploy.yml</span>
+                        </div>
+                        <div class="code-body">
+<span class="c-gray"># NexaCore deployment pipeline</span><br>
+<span class="c-purple">pipeline</span>:<br>
+&nbsp;&nbsp;<span class="c-blue">name</span>: <span class="c-green">"Production Deploy"</span><br>
+&nbsp;&nbsp;<span class="c-blue">trigger</span>: <span class="c-yellow">push</span><br><br>
+&nbsp;&nbsp;<span class="c-purple">stages</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-blue">name</span>: <span class="c-green">"Build"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-blue">run</span>: <span class="c-green">"nexacore build --optimize"</span><br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-blue">name</span>: <span class="c-green">"Test"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-blue">run</span>: <span class="c-green">"nexacore test --coverage"</span><br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-blue">name</span>: <span class="c-green">"Deploy"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-blue">run</span>: <span class="c-green">"nexacore deploy --env prod"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-blue">auto_scale</span>: <span class="c-red">true</span><br><br>
+<span class="c-gray"># ✓ Build passed (2.3s)</span><br>
+<span class="c-gray"># ✓ Tests passed (47/47)</span><br>
+<span class="c-green"># ✓ Deployed to production!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── TRUSTED BY ── -->
+<section class="logos-section">
+    <div class="container text-center">
+        <p>Trusted by engineering teams at</p>
+        <div class="row justify-content-center align-items-center g-4">
+            <div class="col-auto"><span class="logo-item">STRIPE</span></div>
+            <div class="col-auto"><span class="logo-item">SHOPIFY</span></div>
+            <div class="col-auto"><span class="logo-item">NOTION</span></div>
+            <div class="col-auto"><span class="logo-item">FIGMA</span></div>
+            <div class="col-auto"><span class="logo-item">VERCEL</span></div>
+            <div class="col-auto"><span class="logo-item">LINEAR</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">Features</div>
+            <h2 class="section-title">Everything your team needs</h2>
+            <p class="section-sub">From CI/CD pipelines to AI-assisted development, NexaCore has every tool built in.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(99,102,241,0.15);">
+                        <i class="fas fa-bolt" style="color:#6366f1;"></i>
+                    </div>
+                    <h5>Lightning Fast CI/CD</h5>
+                    <p>Deploy to production in seconds. Our distributed build system handles thousands of deployments per minute with zero downtime.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(6,182,212,0.15);">
+                        <i class="fas fa-brain" style="color:#06b6d4;"></i>
+                    </div>
+                    <h5>AI Code Assistant</h5>
+                    <p>Get intelligent code suggestions, automated bug detection, and AI-powered code reviews built directly into your workflow.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(16,185,129,0.15);">
+                        <i class="fas fa-shield-alt" style="color:#10b981;"></i>
+                    </div>
+                    <h5>Enterprise Security</h5>
+                    <p>SOC2 Type II certified with end-to-end encryption, role-based access control, and automated security scanning.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(251,191,36,0.15);">
+                        <i class="fas fa-chart-line" style="color:#fbbf24;"></i>
+                    </div>
+                    <h5>Real-time Analytics</h5>
+                    <p>Monitor performance, error rates, and user behavior with beautiful dashboards that update in real time.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(239,68,68,0.15);">
+                        <i class="fas fa-code-branch" style="color:#ef4444;"></i>
+                    </div>
+                    <h5>Git Integration</h5>
+                    <p>Seamless integration with GitHub, GitLab, and Bitbucket. Automatic branch deployments and PR previews out of the box.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(168,85,247,0.15);">
+                        <i class="fas fa-cloud" style="color:#a855f7;"></i>
+                    </div>
+                    <h5>Multi-Cloud</h5>
+                    <p>Deploy to AWS, GCP, or Azure from a single platform. Scale globally across multiple regions with one command.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section class="products-section" id="products">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">Pricing</div>
+            <h2 class="section-title">Simple, transparent pricing</h2>
+            <p class="section-sub">Start free. Scale as you grow. No hidden fees.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <span class="product-badge" style="background:rgba(148,163,184,0.1); color:#94a3b8;">Starter</span>
+                        <h4>Free</h4>
+                        <p class="desc">Perfect for personal projects and small teams just getting started.</p>
+                    </div>
+                    <div class="product-body">
+                        <div class="price-tag mb-4">$0 <span>/ month</span></div>
+                        <div class="product-feature"><i class="fas fa-check"></i> 3 projects</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> 1,000 build minutes</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Community support</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Basic analytics</div>
+                        <a href="#" class="btn-outline-custom w-100 justify-content-center mt-3">Get Started Free</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="product-card" style="border-color: #6366f1;">
+                    <div class="product-header" style="background: rgba(99,102,241,0.08);">
+                        <span class="product-badge" style="background:rgba(99,102,241,0.2); color:#818cf8;">Most Popular</span>
+                        <h4>Pro</h4>
+                        <p class="desc">For growing teams shipping production software.</p>
+                    </div>
+                    <div class="product-body">
+                        <div class="price-tag mb-4">$49 <span>/ month</span></div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Unlimited projects</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> 50,000 build minutes</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Priority support</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Advanced analytics</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> AI code assistant</div>
+                        <a href="#" class="btn-primary-custom w-100 justify-content-center mt-3">Start Pro Trial</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <span class="product-badge" style="background:rgba(6,182,212,0.1); color:#06b6d4;">Enterprise</span>
+                        <h4>Custom</h4>
+                        <p class="desc">For large organizations with advanced security and compliance needs.</p>
+                    </div>
+                    <div class="product-body">
+                        <div class="price-tag mb-4">Custom <span>pricing</span></div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Everything in Pro</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> SSO & SAML</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Dedicated support</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> SLA guarantee</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Custom integrations</div>
+                        <a href="#" class="btn-outline-custom w-100 justify-content-center mt-3">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section" id="testimonials">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">Testimonials</div>
+            <h2 class="section-title">Loved by developers worldwide</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"NexaCore cut our deployment time from 45 minutes to under 3 minutes. The AI assistant catches bugs we would have missed entirely."</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar-circle" style="background:#6366f1;">SK</div>
+                        <div>
+                            <div style="font-weight:600; font-size:0.9rem;">Sarah Kim</div>
+                            <div style="color:var(--muted); font-size:0.8rem;">CTO at Buildfast</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"We scaled from 10 to 200 engineers without changing our deployment process once. NexaCore just handles it."</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar-circle" style="background:#06b6d4;">MO</div>
+                        <div>
+                            <div style="font-weight:600; font-size:0.9rem;">Marcus Okafor</div>
+                            <div style="color:var(--muted); font-size:0.8rem;">VP Engineering at Growbase</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The Chinonso AI support chatbot answered all my setup questions instantly. I was up and running in 20 minutes."</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar-circle" style="background:#10b981;">AL</div>
+                        <div>
+                            <div style="font-weight:600; font-size:0.9rem;">Amara Leigh</div>
+                            <div style="color:var(--muted); font-size:0.8rem;">Senior Developer at Pixelcraft</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contact">
+    <div class="container">
+        <div class="cta-card">
+            <h2>Ready to ship faster?</h2>
+            <p>Join 50,000+ developers already using NexaCore. Start your free trial today — no credit card required.</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="#" class="btn-primary-custom">
+                    <i class="fas fa-rocket"></i> Start Free Trial
+                </a>
+                <a href="#" class="btn-outline-custom" onclick="toggleChinonso(); return false;">
+                    <i class="fas fa-comment-dots"></i> Chat with Chinonso
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="footer-brand">Nexa<span>Core</span></div>
+                <p>Building the future of software development, one deployment at a time.</p>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h6>Product</h6>
+                <a href="#" class="footer-link">Features</a>
+                <a href="#" class="footer-link">Pricing</a>
+                <a href="#" class="footer-link">Changelog</a>
+                <a href="#" class="footer-link">Roadmap</a>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h6>Company</h6>
+                <a href="#" class="footer-link">About</a>
+                <a href="#" class="footer-link">Blog</a>
+                <a href="#" class="footer-link">Careers</a>
+                <a href="#" class="footer-link">Press</a>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h6>Support</h6>
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">API Reference</a>
+                <a href="#" class="footer-link">Status</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h6>Legal</h6>
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Security</a>
+                <a href="#" class="footer-link">Cookies</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 NexaCore Inc. All rights reserved.</p>
+            <p>AI Support powered by <strong>Chinonso</strong> ✨</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ── CHINONSO FLOATING CHATBOT ── -->
+<div class="chinonso-tooltip" id="chinonsoTooltip">
+    💬 Hi! Ask Chinonso anything
+    <button onclick="document.getElementById('chinonsoTooltip').style.display='none'"
+        style="background:none;border:none;color:var(--muted);margin-left:8px;cursor:pointer;font-size:0.8rem;">✕</button>
+</div>
+
+<button id="chinonso-btn" onclick="toggleChinonso()" title="Chat with Chinonso AI">
+    <i class="fas fa-robot" id="chinonsoIcon"></i>
+    <div class="notif-dot"></div>
+</button>
+
+<div id="chinonso-container">
+    <iframe src="/widget" title="Chinonso AI Chat"></iframe>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let chinonsoOpen = false;
+
+    function toggleChinonso() {
+        chinonsoOpen = !chinonsoOpen;
+        const container = document.getElementById('chinonso-container');
+        const icon = document.getElementById('chinonsoIcon');
+        const tooltip = document.getElementById('chinonsoTooltip');
+        const btn = document.getElementById('chinonso-btn');
+
+        container.style.display = chinonsoOpen ? 'block' : 'none';
+        icon.className = chinonsoOpen ? 'fas fa-times' : 'fas fa-robot';
+        btn.style.background = chinonsoOpen
+            ? 'linear-gradient(135deg, #ef4444, #dc2626)'
+            : 'linear-gradient(135deg, #6366f1, #06b6d4)';
+
+        if (tooltip) tooltip.style.display = 'none';
+    }
+
+    // Hide tooltip after 8 seconds
+    setTimeout(() => {
+        const t = document.getElementById('chinonsoTooltip');
+        if (t) t.style.display = 'none';
+    }, 8000);
+</script>
+
+</body>
+</html>
